@@ -127,7 +127,9 @@ def get_client():
     """Return (info, exchange, account_address)."""
     priv_key = os.environ.get("HL_PRIVATE_KEY")
     account_address = os.environ.get("HL_ACCOUNT_ADDRESS")
-    is_testnet = os.environ.get("HL_TESTNET", "true").lower() == "true"
+    is_testnet = os.environ.get("HL_TESTNET", "").lower() == "true"
+    if not is_testnet:
+        raise RuntimeError("Testnet validation branch refuses non-testnet configuration")
 
     if not priv_key or not account_address:
         raise RuntimeError("HL_PRIVATE_KEY and HL_ACCOUNT_ADDRESS required")
